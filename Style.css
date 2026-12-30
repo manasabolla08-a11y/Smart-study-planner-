@@ -1,0 +1,474 @@
+/* ==================================
+   STUDYBLOOM - SMART STUDY PLANNER
+   Pink & White Cute Website Theme
+================================== */
+
+/* 1. Reset and Base Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8fb;
+    color: #493342;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* 2. Navigation Bar */
+.topbar {
+    background: #ffffff;
+    padding: 16px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    box-shadow: 0 3px 15px rgba(194, 91, 139, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    color: #d65391;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: #68465a;
+    font-size: 14px;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #df5797;
+}
+
+/* 3. Welcome / Hero Section */
+.welcome {
+    margin: 30px auto;
+    width: 88%;
+    max-width: 1100px;
+    min-height: 300px;
+    padding: 45px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ffe1ee, #fff0f6, #ffffff);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.eyebrow {
+    color: #d65391;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.welcome h1 {
+    color: #8e3d68;
+    font-size: clamp(38px, 7vw, 58px);
+    line-height: 1.12;
+    margin-bottom: 14px;
+}
+
+.welcome h1 span {
+    color: #e36b9f;
+}
+
+.welcome-text {
+    color: #76566a;
+    max-width: 480px;
+    margin-bottom: 23px;
+}
+
+.welcome-art {
+    font-size: clamp(65px, 12vw, 115px);
+    background: rgba(255, 255, 255, 0.7);
+    width: 190px;
+    height: 190px;
+    min-width: 150px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 4. Buttons */
+.primary-btn {
+    display: inline-block;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 21px;
+    background: #df6399;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.primary-btn:hover {
+    background: #c94e85;
+    transform: translateY(-2px);
+}
+
+/* 5. Main Sections */
+.section {
+    width: 88%;
+    max-width: 1100px;
+    margin: 55px auto;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.section h2 {
+    color: #914469;
+    font-size: 27px;
+}
+
+.date-chip {
+    background: #ffe4ef;
+    color: #b84e7d;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* 6. Statistics Cards */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #f8dce8;
+    border-radius: 17px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    box-shadow: 0 5px 18px rgba(194, 91, 139, 0.06);
+}
+
+.stat-card span {
+    font-size: 22px;
+}
+
+.stat-card strong {
+    color: #d65391;
+    font-size: 25px;
+}
+
+.stat-card small {
+    color: #876a7b;
+}
+
+/* 7. Planner Form */
+.planner-card {
+    background: #ffffff;
+    border: 1px solid #f5d9e6;
+    border-radius: 19px;
+    padding: 23px;
+    box-shadow: 0 5px 18px rgba(194, 91, 139, 0.06);
+}
+
+.planner-card h3,
+.task-area h3 {
+    color: #914469;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    color: #745366;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    border: 1px solid #edcddd;
+    border-radius: 10px;
+    background: #fffafd;
+    padding: 12px;
+    margin-bottom: 15px;
+    color: #493342;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #df6399;
+    box-shadow: 0 0 0 3px rgba(223, 99, 153, 0.12);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* 8. Task List */
+.task-area {
+    margin-top: 30px;
+}
+
+.muted {
+    color: #927b89;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 14px;
+}
+
+.task-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+.task-item {
+    background: #ffffff;
+    border: 1px solid #f5dce8;
+    border-radius: 13px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.task-details {
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+}
+
+.task-details strong {
+    color: #75435e;
+}
+
+.task-details small {
+    color: #a07e91;
+    margin-top: 3px;
+}
+
+.task-item.completed .task-details strong {
+    text-decoration: line-through;
+    color: #a58c9b;
+}
+
+.task-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.done-btn,
+.delete-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 11px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.done-btn {
+    background: #ffe4ef;
+    color: #b84e7d;
+}
+
+.delete-btn {
+    background: #f4eef2;
+    color: #765b6a;
+}
+
+.empty-state {
+    text-align: center;
+    background: #fff0f6;
+    border-radius: 13px;
+    padding: 22px;
+    color: #a45d7f;
+}
+
+/* 9. Subject Cards */
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.subject-card {
+    padding: 21px;
+    border-radius: 17px;
+    min-height: 150px;
+    transition: transform 0.25s ease;
+}
+
+.subject-card:hover {
+    transform: translateY(-4px);
+}
+
+.subject-card span {
+    font-size: 27px;
+}
+
+.subject-card h3 {
+    color: #74435e;
+    font-size: 16px;
+    margin: 8px 0 5px;
+}
+
+.subject-card p {
+    color: #806879;
+    font-size: 12px;
+}
+
+.pink {
+    background: #ffe3ef;
+}
+
+.lilac {
+    background: #eee5ff;
+}
+
+.peach {
+    background: #ffeadf;
+}
+
+.yellow {
+    background: #fff4cf;
+}
+
+/* 10. Motivation Section */
+.motivation {
+    width: 88%;
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 35px 22px;
+    text-align: center;
+    background: linear-gradient(135deg, #ffe3ef, #fff0f6);
+    border-radius: 22px;
+}
+
+.motivation span {
+    font-size: 35px;
+}
+
+.motivation h2 {
+    color: #98466d;
+    margin: 10px 0;
+    font-size: 23px;
+}
+
+.motivation p {
+    color: #806879;
+    font-size: 14px;
+}
+
+/* 11. Footer */
+footer {
+    text-align: center;
+    background: #8e496d;
+    color: #ffffff;
+    padding: 22px 12px;
+    font-size: 13px;
+}
+
+/* 12. Mobile Responsive Design */
+@media (max-width: 700px) {
+    .topbar {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .welcome {
+        padding: 30px 22px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .welcome-art {
+        width: 135px;
+        height: 135px;
+        min-width: 135px;
+        font-size: 65px;
+    }
+
+    .welcome-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px 8px;
+    }
+
+    .stat-card strong {
+        font-size: 21px;
+    }
+
+    .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 420px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .section h2 {
+        font-size: 23px;
+    }
+
+    .task-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
