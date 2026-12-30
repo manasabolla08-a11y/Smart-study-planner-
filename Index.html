@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyBloom | Smart Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">🌷 StudyBloom</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#planner">My Planner</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#motivation">Motivation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="welcome" id="home">
+      <div>
+        <p class="eyebrow">A LITTLE PLAN, A BIG DREAM ✨</p>
+        <h1>Make today<br><span>count!</span></h1>
+        <p class="welcome-text">Organise your study time, keep track of your tasks and celebrate every little achievement.</p>
+        <a class="primary-btn" href="#planner">Plan my day →</a>
+      </div>
+      <div class="welcome-art" aria-label="Books and flowers illustration">📚🌸</div>
+    </section>
+
+    <section class="section" id="planner">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR DAILY SPACE</p>
+          <h2>My Study Planner 📝</h2>
+        </div>
+        <span class="date-chip" id="todayDate">Today</span>
+      </div>
+
+      <div class="stats">
+        <article class="stat-card">
+          <span>📌</span><strong id="totalTasks">0</strong><small>Total tasks</small>
+        </article>
+        <article class="stat-card">
+          <span>🌟</span><strong id="doneTasks">0</strong><small>Completed</small>
+        </article>
+        <article class="stat-card">
+          <span>💗</span><strong id="leftTasks">0</strong><small>To do</small>
+        </article>
+      </div>
+
+      <div class="planner-card">
+        <h3>Add a study task</h3>
+        <form id="taskForm">
+          <label for="taskInput">Task name</label>
+          <input id="taskInput" type="text" placeholder="Example: Revise DBMS unit 1" required maxlength="90">
+
+          <div class="form-row">
+            <div>
+              <label for="subjectInput">Subject</label>
+              <input id="subjectInput" type="text" placeholder="Example: DBMS" required maxlength="40">
+            </div>
+            <div>
+              <label for="timeInput">Study time</label>
+              <input id="timeInput" type="time" required>
+            </div>
+          </div>
+          <button class="primary-btn" type="submit">+ Add task</button>
+        </form>
+      </div>
+
+      <div class="task-area">
+        <h3>Today's tasks 💕</h3>
+        <p class="muted">Tick a task when you finish it.</p>
+        <ul id="taskList" class="task-list">
+          <li class="empty-state">Your study list is waiting for its first task 🌷</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="subjects">
+      <p class="eyebrow">KEEP LEARNING</p>
+      <h2>My Subjects 📚</h2>
+      <div class="subject-grid">
+        <article class="subject-card pink"><span>💻</span><h3>Programming</h3><p>Practice coding step by step.</p></article>
+        <article class="subject-card lilac"><span>🧠</span><h3>Machine Learning</h3><p>Understand concepts and models.</p></article>
+        <article class="subject-card peach"><span>🗄️</span><h3>DBMS</h3><p>Revise queries and concepts.</p></article>
+        <article class="subject-card yellow"><span>📐</span><h3>Mathematics</h3><p>Practise problems regularly.</p></article>
+      </div>
+    </section>
+
+    <section class="motivation" id="motivation">
+      <span>🌼</span>
+      <h2>Small steps every day lead to big achievements.</h2>
+      <p>Believe in your progress. You are learning something new every day!</p>
+    </section>
+  </main>
+
+  <footer>Made with 💗 for every hardworking student | StudyBloom</footer>
+
+  <script>
+    // Show today's date
+    const dateElement = document.getElementById("todayDate");
+    dateElement.textContent = new Date().toLocaleDateString("en-IN", {
+      day: "numeric", month: "short", year: "numeric"
+    });
+
+    const taskForm = document.getElementById("taskForm");
+    const taskInput = document.getElementById("taskInput");
+    const subjectInput = document.getElementById("subjectInput");
+    const timeInput = document.getElementById("timeInput");
+    const taskList = document.getElementById("taskList");
+
+    let tasks = [];
+
+    function updateStats() {
+      const completed = tasks.filter(task => task.done).length;
+      document.getElementById("totalTasks").textContent = tasks.length;
+      document.getElementById("doneTasks").textContent = completed;
+      document.getElementById("leftTasks").textContent = tasks.length - completed;
+    }
+
+    function renderTasks() {
+      taskList.innerHTML = "";
+
+      if (tasks.length === 0) {
+        taskList.innerHTML = '<li class="empty-state">Your study list is waiting for its first task 🌷</li>';
+      }
+
+      tasks.forEach((task, index) => {
+        const item = document.createElement("li");
+        item.className = "task-item" + (task.done ? " completed" : "");
+
+        const details = document.createElement("div");
+        details.className = "task-details";
+
+        const title = document.createElement("strong");
+        title.textContent = task.name;
+
+        const meta = document.createElement("small");
+        meta.textContent = task.subject + " • " + task.time;
+
+        details.append(title, meta);
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const doneButton = document.createElement("button");
+        doneButton.type = "button";
+        doneButton.className = "done-btn";
+        doneButton.textContent = task.done ? "Undo" : "Done";
+        doneButton.setAttribute("aria-label", (task.done ? "Undo " : "Complete ") + task.name);
+        doneButton.addEventListener("click", () => {
+          tasks[index].done = !tasks[index].done;
+          renderTasks();
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete";
+        deleteButton.setAttribute("aria-label", "Delete " + task.name);
+        deleteButton.addEventListener("click", () => {
+          tasks.splice(index, 1);
+          renderTasks();
+        });
+
+        actions.append(doneButton, deleteButton);
+        item.append(details, actions);
+        taskList.appendChild(item);
+      });
+
+      updateStats();
+    }
+
+    taskForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = taskInput.value.trim();
+      const subject = subjectInput.value.trim();
+      const time = timeInput.value;
+
+      if (!name || !subject || !time) return;
+
+      tasks.push({ name, subject, time, done: false });
+      taskForm.reset();
+      renderTasks();
+      taskInput.focus();
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>
